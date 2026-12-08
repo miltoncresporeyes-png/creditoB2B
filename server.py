@@ -500,6 +500,67 @@ def legal_pages():
 def about_contact_pages():
     return send_file(ROOT + request.path + '.html')
 
+@app.route('/about')
+def about_alias():
+    return send_file(ROOT + '/nosotros.html')
+
+@app.route('/terms')
+def terms_alias():
+    return send_file(ROOT + '/terminos-y-condiciones.html')
+
+# --- Servidor MCP (Streamable HTTP, JSON-RPC, solo herramientas informativas) ---
+_MCP_TOOLS = [
+    {"name": "ver_planes_y_precios",
+     "description": "Devuelve los planes de CréditoB2B y sus precios netos en CLP (+ IVA).",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "datos_de_contacto",
+     "description": "Devuelve datos de contacto y páginas legales de CréditoB2B.",
+     "inputSchema": {"type": "object", "properties": {}}},
+]
+_MCP_RESULTS = {
+    "ver_planes_y_precios": [
+        {"plan": "Informe Individual", "precio_clp_neto": 6993, "informes": 1},
+        {"plan": "Pack 3 Informes", "precio_clp_neto": 17493, "informes": 3},
+        {"plan": "Pack 10 Informes", "precio_clp_neto": 48930, "informes": 10},
+    ],
+    "datos_de_contacto": {
+        "empresa": "Servicios Profesionales M&C Ltda", "rut": "77.741.668-5",
+        "email": "contacto@creditob2b.cl", "nosotros": "https://creditob2b.cl/nosotros",
+        "contacto": "https://creditob2b.cl/contacto",
+        "terminos": "https://creditob2b.cl/terminos-y-condiciones.html",
+        "privacidad": "https://creditob2b.cl/politica-de-privacidad.html",
+        "reembolso": "https://creditob2b.cl/politica-de-reembolso.html",
+    },
+}
+
+@app.route('/mcp', methods=['POST', 'OPTIONS'])
+@limiter.exempt
+def mcp_endpoint():
+    if request.method == 'OPTIONS':
+        return ('', 204)
+    msg = request.get_json(silent=True)
+    if not isinstance(msg, dict):
+        return jsonify({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}), 400
+    mid, method = msg.get('id'), msg.get('method')
+    if mid is None:  # notificación
+        return ('', 202)
+    def ok(result):
+        return jsonify({"jsonrpc": "2.0", "id": mid, "result": result})
+    if method == 'initialize':
+        return ok({"protocolVersion": "2025-03-26",
+                   "capabilities": {"tools": {"listChanged": False}},
+                   "serverInfo": {"name": "creditob2b-mcp-server", "version": "1.0.0"}})
+    if method == 'ping':
+        return ok({})
+    if method == 'tools/list':
+        return ok({"tools": _MCP_TOOLS})
+    if method == 'tools/call':
+        name = (msg.get('params') or {}).get('name')
+        if name in _MCP_RESULTS:
+            return ok({"content": [{"type": "text", "text": json.dumps(_MCP_RESULTS[name], ensure_ascii=False)}]})
+        return jsonify({"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": "Unknown tool"}})
+    return jsonify({"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": "Method not found"}})
+
 @app.route('/sitemap.xml')
 def sitemap_xml():
     return send_file(ROOT + '/sitemap.xml', mimetype='application/xml')

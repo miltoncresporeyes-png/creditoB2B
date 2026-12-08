@@ -38,6 +38,8 @@ ServerSignature Off
   # Páginas about / contacto sin extensión
   RewriteRule ^nosotros/?$ nosotros.html [L]
   RewriteRule ^contacto/?$ contacto.html [L]
+  RewriteRule ^about/?$ nosotros.html [L]
+  RewriteRule ^terms/?$ terminos-y-condiciones.html [L]
 
   # Negociación de contenido: Markdown para agentes que lo piden
   RewriteCond %{HTTP:Accept} text/markdown [NC]
