@@ -4,7 +4,6 @@
   "version": "1.0.0",
   "description": "Servidor MCP de CréditoB2B Chile para evaluación de solvencia empresarial, scoring de riesgo crediticio B2B y consulta de antecedentes tributarios/comerciales.",
   "homepage": "https://creditob2b.cl/",
-  "endpoint": "https://creditob2b-production.up.railway.app/api/mcp",
   "capabilities": {
     "tools": {
       "list": true,
