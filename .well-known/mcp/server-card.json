@@ -8,5 +8,9 @@
     "organization": "Servicios Profesionales M&C Ltda",
     "email": "contacto@creditob2b.cl",
     "url": "https://creditob2b.cl/"
+  },
+  "serverInfo": {
+    "name": "creditob2b-mcp-server",
+    "version": "1.0.0"
   }
 }
