@@ -2,7 +2,7 @@
   "$schema": "https://modelcontextprotocol.io/schemas/server-card-v1.json",
   "name": "creditob2b-mcp-server",
   "version": "1.0.0",
-  "description": "Servidor MCP de CréditoB2B Chile para evaluación de solvencia empresarial, scoring de riesgo crediticio B2B y consulta de antecedentes tributarios/comerciales.",
+  "description": "Ficha informativa de CréditoB2B Chile, plataforma de evaluación de solvencia empresarial y scoring de riesgo crediticio B2B. Aún no expone un servidor MCP; las herramientas in-browser (WebMCP) están disponibles en la página principal.",
   "homepage": "https://creditob2b.cl/",
   "contact": {
     "organization": "Servicios Profesionales M&C Ltda",
