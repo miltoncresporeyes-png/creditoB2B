@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "CréditoB2B API pública", "version": "1.0.0", "description": "Endpoints públicos de solo lectura de CréditoB2B (evaluación de crédito comercial en Chile). Sujetos a límite de 10 solicitudes por minuto."},
+  "servers": [{"url": "https://creditob2b-production.up.railway.app"}],
+  "paths": {
+    "/api/sii": {"get": {"summary": "Consulta datos de una empresa en el SII por RUT", "parameters": [{"name": "rut", "in": "query", "required": true, "schema": {"type": "string"}, "description": "RUT con dígito verificador, ej. 76.543.210-3"}], "responses": {"200": {"description": "Datos de la empresa"}, "400": {"description": "RUT ausente o inválido"}, "500": {"description": "SII no disponible"}}}},
+    "/api/sample-report": {"get": {"summary": "Descarga un informe de ejemplo en PDF con datos ficticios", "responses": {"200": {"description": "PDF", "content": {"application/pdf": {}}}}}}
+  }
+}

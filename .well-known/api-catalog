@@ -1,0 +1,9 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://creditob2b-production.up.railway.app/api",
+      "service-desc": [{"href": "https://creditob2b.cl/openapi.json", "type": "application/vnd.oai.openapi+json"}],
+      "service-doc": [{"href": "https://creditob2b.cl/llms.txt", "type": "text/plain"}]
+    }
+  ]
+}

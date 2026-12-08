@@ -1,0 +1,12 @@
+{
+  "specVersion": "1.0",
+  "host": {"displayName": "CréditoB2B", "identifier": "creditob2b.cl", "documentationUrl": "https://creditob2b.cl/llms.txt"},
+  "entries": [
+    {"identifier": "urn:air:creditob2b.cl:mcp:server-card", "displayName": "Servidor MCP de CréditoB2B", "type": "application/json", "url": "https://creditob2b.cl/.well-known/mcp/server-card.json",
+     "representativeQueries": ["evaluar crédito comercial de una empresa chilena", "scoring de riesgo B2B por RUT", "cupo de crédito recomendado en CLP"]},
+    {"identifier": "urn:air:creditob2b.cl:openapi:public-api", "displayName": "API pública de CréditoB2B", "type": "application/vnd.oai.openapi+json", "url": "https://creditob2b.cl/openapi.json",
+     "representativeQueries": ["consultar empresa en el SII por RUT", "descargar informe de crédito de ejemplo"]},
+    {"identifier": "urn:air:creditob2b.cl:skill:evaluar-credito-b2b", "displayName": "Skill: evaluar crédito B2B", "type": "text/markdown", "url": "https://creditob2b.cl/.well-known/agent-skills/evaluar-credito-b2b/SKILL.md",
+     "representativeQueries": ["cómo evaluar a un cliente antes de venderle a crédito en Chile", "plazo de pago recomendado 30 60 90 días"]}
+  ]
+}

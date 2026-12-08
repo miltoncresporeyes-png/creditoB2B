@@ -1,0 +1,6 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {"name": "evaluar-credito-b2b", "type": "skill-md", "description": "Evaluar la capacidad de crédito comercial de una empresa chilena (scoring, cupo y plazo).", "url": "/.well-known/agent-skills/evaluar-credito-b2b/SKILL.md", "digest": "sha256:1fc395c8260a17df57114f358cad1049d7ce20dd81bc738a51b6f160be8c1ad5", "sha256": "1fc395c8260a17df57114f358cad1049d7ce20dd81bc738a51b6f160be8c1ad5"}
+  ]
+}

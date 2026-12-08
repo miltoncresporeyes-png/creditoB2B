@@ -12,6 +12,7 @@ CréditoB2B permite a gerencias de crédito, finanzas, comercial y pymes determi
 - [Términos y Condiciones](https://creditob2b.cl/terminos-y-condiciones.html): Condiciones de uso de la plataforma y del servicio de evaluación.
 - [Política de Privacidad](https://creditob2b.cl/politica-de-privacidad.html): Tratamiento confidencial de antecedentes comerciales según Ley 19.628 y Ley 21.719.
 - [Política de Reembolso](https://creditob2b.cl/politica-de-reembolso.html): Garantías de servicio y política de reembolsos de compras.
+- [OpenAPI público](https://creditob2b.cl/openapi.json): Endpoints públicos de solo lectura.
 - [MCP Server Card](https://creditob2b.cl/.well-known/mcp/server-card.json): Ficha de capacidades del servidor MCP de CréditoB2B.
 
 ## Modelos y Capacidades
