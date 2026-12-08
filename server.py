@@ -457,7 +457,7 @@ def landing():
     link_header = '<https://creditob2b.cl/llms.txt>; rel="describedby"; type="text/plain", <https://creditob2b.cl/landing.md>; rel="alternate"; type="text/markdown", <https://creditob2b.cl/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
     
     if 'text/markdown' in accept:
-        resp = send_file(ROOT + '/landing.md', mimetype='text/markdown; charset=utf-8')
+        resp = send_file(ROOT + '/landing.md', mimetype='text/markdown')
         resp.headers['Link'] = link_header
         resp.headers['Vary'] = 'Accept'
         return resp
@@ -469,13 +469,13 @@ def landing():
 
 @app.route('/landing.md')
 def landing_markdown():
-    resp = send_file(ROOT + '/landing.md', mimetype='text/markdown; charset=utf-8')
+    resp = send_file(ROOT + '/landing.md', mimetype='text/markdown')
     resp.headers['Link'] = '<https://creditob2b.cl/llms.txt>; rel="describedby"; type="text/plain"'
     return resp
 
 @app.route('/llms.txt')
 def llms_txt():
-    return send_file(ROOT + '/llms.txt', mimetype='text/plain; charset=utf-8')
+    return send_file(ROOT + '/llms.txt', mimetype='text/plain')
 
 @app.route('/.well-known/mcp/server-card.json')
 def mcp_server_card():
@@ -494,6 +494,11 @@ def app_view():
 def legal_pages():
     name = request.path.lstrip('/')
     return send_file(ROOT + '/' + name)
+
+@app.route('/nosotros')
+@app.route('/contacto')
+def about_contact_pages():
+    return send_file(ROOT + request.path + '.html')
 
 @app.route('/sitemap.xml')
 def sitemap_xml():

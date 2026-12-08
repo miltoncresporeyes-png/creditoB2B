@@ -213,8 +213,8 @@
         <a href="#solucion">Solución</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#precios">Precios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/contacto">Contacto</a>
         <a href="/terminos-y-condiciones.html">Términos</a>
       </nav>
 
@@ -1089,8 +1089,8 @@
             <li><a href="#solucion"><span>→</span> Solución</a></li>
             <li><a href="#como-funciona"><span>→</span> Cómo funciona</a></li>
             <li><a href="#precios"><span>→</span> Precios</a></li>
-            <li><a href="#nosotros"><span>→</span> Quiénes Somos (About)</a></li>
-            <li><a href="#contacto"><span>→</span> Contacto</a></li>
+            <li><a href="/nosotros"><span>→</span> Quiénes Somos (About)</a></li>
+            <li><a href="/contacto"><span>→</span> Contacto</a></li>
             <li><a href="#faq"><span>→</span> Preguntas Frecuentes</a></li>
             <li><a href="/terminos-y-condiciones.html"><span>→</span> Términos del Servicio</a></li>
           </ul>
@@ -2123,6 +2123,43 @@
         drawer.classList.remove('active');
       }
     }
+  </script>
+  <script>
+  // WebMCP: herramientas para agentes in-browser
+  (function () {
+    var mc = navigator.modelContext;
+    if (!mc || typeof mc.registerTool !== "function") return;
+    function reg(t) { try { mc.registerTool(t); } catch (e) { console.warn("WebMCP:", e); } }
+    function text(o) { return { content: [{ type: "text", text: typeof o === "string" ? o : JSON.stringify(o) }] }; }
+    reg({
+      name: "ver_planes_y_precios",
+      description: "Devuelve los planes de CréditoB2B y sus precios netos en CLP (+ IVA).",
+      inputSchema: { type: "object", properties: {} },
+      execute: function () {
+        return text([
+          { plan: "Informe Individual", precio_clp_neto: 6993, informes: 1 },
+          { plan: "Pack 3 Informes", precio_clp_neto: 17493, informes: 3 },
+          { plan: "Pack 10 Informes", precio_clp_neto: 48930, informes: 10 }
+        ]);
+      }
+    });
+    reg({
+      name: "abrir_simulador_credito",
+      description: "Abre el simulador de evaluación de crédito comercial (/app) para evaluar a una empresa chilena.",
+      inputSchema: { type: "object", properties: {} },
+      execute: function () { window.location.href = "/app"; return text("Abriendo /app"); }
+    });
+    reg({
+      name: "datos_de_contacto",
+      description: "Devuelve datos de contacto y páginas legales de CréditoB2B.",
+      inputSchema: { type: "object", properties: {} },
+      execute: function () {
+        return text({ empresa: "Servicios Profesionales M&C Ltda", rut: "77.741.668-5", email: "contacto@creditob2b.cl",
+          nosotros: "/nosotros", contacto: "/contacto", terminos: "/terminos-y-condiciones.html",
+          privacidad: "/politica-de-privacidad.html", reembolso: "/politica-de-reembolso.html" });
+      }
+    });
+  })();
   </script>
 </body>
 </html>

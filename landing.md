@@ -21,6 +21,8 @@ CréditoB2B es una plataforma fintech B2B que evalúa la capacidad financiera de
 - **Empresa:** Servicios Profesionales M&C Ltda (RUT: 77.741.668-5)
 - **Email:** contacto@creditob2b.cl
 - **WhatsApp:** +56 9 8341 4730
+- **Nosotros:** https://creditob2b.cl/nosotros
+- **Contacto:** https://creditob2b.cl/contacto
 - **Sitio Web:** https://creditob2b.cl/
 - **Simulador en vivo:** https://creditob2b.cl/app
 - **Términos y Condiciones:** https://creditob2b.cl/terminos-y-condiciones.html
