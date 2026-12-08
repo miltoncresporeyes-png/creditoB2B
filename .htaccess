@@ -69,8 +69,10 @@ AddType text/markdown .md
 AddDefaultCharset UTF-8
 
 <IfModule mod_headers.c>
-  Header always set Vary "Accept"
-  Header always set Link '<https://creditob2b.cl/llms.txt>; rel="describedby"; type="text/plain", <https://creditob2b.cl/landing.md>; rel="alternate"; type="text/markdown", <https://creditob2b.cl/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  <If "%{REQUEST_URI} == '/'">
+    Header always set Vary "Accept"
+    Header always set Link '<https://creditob2b.cl/llms.txt>; rel="describedby"; type="text/plain", <https://creditob2b.cl/landing.md>; rel="alternate"; type="text/markdown", <https://creditob2b.cl/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  </If>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
